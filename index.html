@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro Timer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍅</text></svg>" />
+</head>
+<body data-mode="focus">
+  <div class="app">
+
+    <header class="app-header">
+      <h1>Pomodoro Timer</h1>
+      <button id="settings-toggle" class="icon-btn" aria-label="Abrir configuración" aria-expanded="false" aria-controls="settings-panel">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Selector de modo -->
+    <nav class="mode-switch" role="tablist" aria-label="Modo de temporizador">
+      <button class="mode-btn active" data-mode="focus" role="tab" aria-selected="true">Focus</button>
+      <button class="mode-btn" data-mode="shortBreak" role="tab" aria-selected="false">Short Break</button>
+      <button class="mode-btn" data-mode="longBreak" role="tab" aria-selected="false">Long Break</button>
+    </nav>
+
+    <!-- Anillo de progreso SVG -->
+    <main class="timer-wrap">
+      <svg class="ring" viewBox="0 0 300 300" width="300" height="300">
+        <circle class="ring-bg" cx="150" cy="150" r="135" />
+        <circle id="ring-progress" class="ring-progress" cx="150" cy="150" r="135" />
+      </svg>
+      <div class="timer-center">
+        <span id="time-display" class="time-display">25:00</span>
+        <span id="mode-label" class="mode-label">Focus</span>
+      </div>
+    </main>
+
+    <!-- Controles -->
+    <div class="controls">
+      <button id="reset-btn" class="ctrl-btn secondary" aria-label="Reiniciar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      </button>
+      <button id="start-pause-btn" class="ctrl-btn primary">Start</button>
+      <button id="skip-btn" class="ctrl-btn secondary" aria-label="Saltar fase">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+      </button>
+    </div>
+
+    <!-- Contador de pomodoros -->
+    <div class="stats">
+      <span id="pomodoro-count">Pomodoros hoy: 0</span>
+      <button id="notif-permission-btn" class="link-btn">Activar notificaciones</button>
+    </div>
+
+    <!-- Panel de configuración -->
+    <aside id="settings-panel" class="settings-panel" aria-hidden="true">
+      <div class="settings-inner">
+        <h2>Configuración</h2>
+
+        <div class="field-group">
+          <label for="focus-input">Focus (min)</label>
+          <input type="number" id="focus-input" min="1" max="180" step="1" />
+        </div>
+        <div class="field-group">
+          <label for="short-input">Short Break (min)</label>
+          <input type="number" id="short-input" min="1" max="60" step="1" />
+        </div>
+        <div class="field-group">
+          <label for="long-input">Long Break (min)</label>
+          <input type="number" id="long-input" min="1" max="90" step="1" />
+        </div>
+
+        <div class="field-group switch-group">
+          <label for="autoswitch-input">Auto-cambiar de modo al terminar</label>
+          <input type="checkbox" id="autoswitch-input" />
+        </div>
+
+        <div class="field-group switch-group">
+          <label for="sound-input">Sonido al terminar</label>
+          <input type="checkbox" id="sound-input" checked />
+        </div>
+
+        <div class="settings-actions">
+          <button id="save-settings-btn" class="ctrl-btn primary">Guardar</button>
+          <button id="close-settings-btn" class="ctrl-btn secondary">Cerrar</button>
+        </div>
+      </div>
+    </aside>
+    <div id="settings-backdrop" class="settings-backdrop" hidden></div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
